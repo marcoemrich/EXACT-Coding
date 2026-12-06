@@ -2,7 +2,8 @@
 
 ## Prerequisites
 
-- Python 3.11 or higher (`python3 --version`)
+- Python 3.11 or higher (`python3 --version`; on Windows `python --version`
+  or `py -3 --version`)
 - The `venv` module (`python3 -m venv --help`)
 
 On Debian and Ubuntu the standard library's `venv` lives in a separate package,
@@ -15,6 +16,12 @@ sudo apt install python3-venv
 
 On macOS the python.org installer and Homebrew's `python@3.12` both include it.
 
+On Windows, install Python from python.org (it includes `venv` and the `py`
+launcher) and Git for Windows, whose Git Bash runs `setup.sh`. Setup tries
+`python3`, `python` and `py -3` in that order and uses the first one that
+actually starts, so the Microsoft Store's `python3` alias does not get in the
+way.
+
 ## Install
 
 ```bash
@@ -26,10 +33,16 @@ versions from `requirements.txt`, so every participant gets identical tools.
 Activate it once per shell:
 
 ```bash
-source .venv/bin/activate
+source .venv/bin/activate        # Linux, macOS
+source .venv/Scripts/activate    # Git Bash on Windows
 ```
 
-Without activation, prefix the commands below with `.venv/bin/`.
+```powershell
+.venv\Scripts\Activate.ps1       # PowerShell on Windows
+```
+
+Without activation, prefix the commands below with `.venv/bin/`
+(`.venv\Scripts\` on Windows).
 
 ## Commands
 

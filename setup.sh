@@ -9,8 +9,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 TEMPLATES="$PWD/templates"
 
+# A glob instead of `find -printf`, which BSD find on macOS does not have.
 available() {
-  find "$TEMPLATES" -mindepth 1 -maxdepth 1 -type d -printf '  %f\n' | sort
+  for dir in "$TEMPLATES"/*/; do
+    [ -d "$dir" ] && echo "  $(basename "$dir")"
+  done
 }
 
 STACK="${1:-}"
