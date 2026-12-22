@@ -51,7 +51,7 @@ mod tests {
 }
 ```
 
-Place the verification tests after all driving tests, in a nested module named exactly `verification` inside the test module. The workflow refers to the group by this name; do not translate or extend it:
+Place the validation tests after all driving tests, in a nested module named exactly `validation` inside the test module. The workflow refers to the group by this name; do not translate or extend it:
 
 ```rust
 #[cfg(test)]
@@ -60,7 +60,7 @@ mod tests {
 
     // driving tests as above
 
-    mod verification {
+    mod validation {
         use super::*;
 
         #[test]
@@ -72,7 +72,7 @@ mod tests {
 }
 ```
 
-Moving a test into the verification group means moving its ignored function into that module before activating it.
+Moving a test into the validation group means moving its ignored function into that module before activating it.
 
 Use `assert_eq!`, `assert!` and `assert_ne!`, and `#[should_panic(expected = "...")]` only where a panic is the specified behavior; prefer asserting on a returned `Result` or `Option`. Keep every future behavior marked; do not use commented-out tests, an empty test without the marker, or name filters as the test list.
 

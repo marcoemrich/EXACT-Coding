@@ -25,22 +25,27 @@ The prediction requirement applies only within the TDD workflow. Routine reposit
 Before the first cycle:
 
 1. Read the complete specification and identify every rule, example, boundary, and ambiguity.
-2. Create or review an ordered test list: the driving tests first, the verification tests after them in their `verification` group. Keep future tests inactive.
+2. Create or review an ordered test list: the driving tests first, the validation tests after them in their `validation` group. Keep future tests inactive.
 3. Determine the project's stack and commands. If `stacks/` contains a matching profile, read it before changing code.
 4. Establish a baseline with the applicable behavior, compilation/type, lint, and smell checks. Predict each check before running it.
 
-## Driving tests and verification tests
+## Driving tests and validation tests
 
-The test list has two parts. **Driving tests** build the implementation: each one should fail first, and its failure is what justifies the next production change. **Verification tests** confirm what the driving tests already built: each one is expected to pass when activated, and it stays in the suite to protect that behavior against later changes.
+The test list has two parts. **Driving tests** build the implementation: each one should fail first, and its failure is what justifies the next production change. **Validation tests** confirm what the driving tests already built: each one is expected to pass when activated, and it stays in the suite to protect that behavior against later changes.
 
-**Why the order matters:** The value of a Red is that it tells you the next step. A test you expect to pass cannot tell you that; activating it in the middle of the driving sequence spends a cycle on a test that cannot fail for the right reason. Working through all driving tests first keeps every Red meaningful, and activating the verification tests afterwards still builds the full safety net.
+The term *validation test* comes from the St. Pauli School of TDD (Steven
+Collins), whose cycle ends with "finish off with a validation test". There it
+closes each cycle once a stub has been replaced; here the validation tests form
+one block after all driving tests.
+
+**Why the order matters:** The value of a Red is that it tells you the next step. A test you expect to pass cannot tell you that; activating it in the middle of the driving sequence spends a cycle on a test that cannot fail for the right reason. Working through all driving tests first keeps every Red meaningful, and activating the validation tests afterwards still builds the full safety net.
 
 Work in two parts:
 
 1. **Driving part:** activate the driving tests one at a time, in list order, each in a full predictive cycle.
-2. **Verification part:** once every driving test is active and green, activate the verification tests one at a time, each with the prediction that it passes.
+2. **Validation part:** once every driving test is active and green, activate the validation tests one at a time, each with the prediction that it passes.
 
-Do not activate a verification test while a driving test is still inactive, and do not return to driving tests after the verification part has begun. If the verification part reveals missing behavior, handle it there as described under "Verification part".
+Do not activate a validation test while a driving test is still inactive, and do not return to driving tests after the validation part has begun. If the validation part reveals missing behavior, handle it there as described under "Validation part".
 
 ## One predictive cycle
 
@@ -49,7 +54,7 @@ Do not activate a verification test while a driving test is still inactive, and 
 Before activating the next driving test, reconsider it in the light of what you have learned since the test list was written. Ask: given the code as it is now, will this test fail?
 
 - If you expect it to fail, it drives the next step. Activate it.
-- If you expect it to pass already, because an earlier generalization covers it, it no longer drives anything. Move it, still inactive, into the `verification` group, name the earlier test that forced the covering behavior, and reconsider the next driving test instead.
+- If you expect it to pass already, because an earlier generalization covers it, it no longer drives anything. Move it, still inactive, into the `validation` group, name the earlier test that forced the covering behavior, and reconsider the next driving test instead.
 
 Move a test only before activating it. Once a test has run, its result stands; a driving test that passes unexpectedly is handled under "Reach behavioral Red" below, not moved afterwards.
 
@@ -147,15 +152,15 @@ Predict and run the complete suite and all other applicable gates from the stack
 
 Close with a compact record of the behavior, Red evidence, minimal Green change or already-green result, refactoring decision, final gates, and next inactive behavior. Then start the next cycle immediately.
 
-## Verification part
+## Validation part
 
-When every driving test is active and the suite is green, activate the verification tests one at a time:
+When every driving test is active and the suite is green, activate the validation tests one at a time:
 
 1. Name the driving tests that should make it pass, predict that it passes, activate it, and run the suite.
-2. If it passes as predicted, record the already-green outcome as described under "Mandatory output markers" and continue with the next verification test. A test that changed no production code needs no new refactoring trial.
-3. If it fails, the split was wrong: the combination needs behavior its parts do not provide. Record the prediction as `Incorrect`, leave the test where it is, and run a full predictive cycle for it — Red evidence, minimal Green, Four Rules review — before activating the next verification test.
+2. If it passes as predicted, record the already-green outcome as described under "Mandatory output markers" and continue with the next validation test. A test that changed no production code needs no new refactoring trial.
+3. If it fails, the split was wrong: the combination needs behavior its parts do not provide. Record the prediction as `Incorrect`, leave the test where it is, and run a full predictive cycle for it — Red evidence, minimal Green, Four Rules review — before activating the next validation test.
 
-Every verification test must be active and passing before the feature is complete.
+Every validation test must be active and passing before the feature is complete.
 
 ## Mandatory output markers
 
@@ -189,7 +194,7 @@ Emit **both** prediction lines, verbatim, each ending in `Correct` or `Incorrect
 
 Use the same Red output when a test passes on activation:
 
-- **Verification test, passes as predicted:** the runtime prediction is that it passes, marked `Correct`; add `Test already passes -- no new failure to fix. No production change needed.`
+- **Validation test, passes as predicted:** the runtime prediction is that it passes, marked `Correct`; add `Test already passes -- no new failure to fix. No production change needed.`
 - **Driving test, passes against the prediction:** the runtime prediction is the failure you expected, marked `Incorrect`; state which earlier change made it pass. A miss is evidence about the code; recording it is what makes the prediction count mean something.
 
 Green phase output:
