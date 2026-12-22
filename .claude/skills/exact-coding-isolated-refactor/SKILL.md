@@ -24,13 +24,13 @@ tools belong only to the selected stack profile.
 ## Sequence
 
 1. Create the complete ordered test list with every future behavior inactive:
-   the driving tests first, the verification tests after them in their
-   `verification` group. Then predict and verify that the inactive list
+   the driving tests first, the validation tests after them in their
+   `validation` group. Then predict and verify that the inactive list
    leaves the full suite green.
 2. Apply the Test-List checkpoint from `.claude/skills/exact-coding-shared/human-in-the-loop.md`.
 3. For exactly one driving behavior at a time, follow the Predictive TDD skill:
    - reconsider whether the next driving test will still fail, and move it
-     into the `verification` group before activating it if an earlier
+     into the `validation` group before activating it if an earlier
      generalization already covers it,
    - activate one behavior and reach behavioral Red,
    - state falsifiable predictions before deterministic checks and compare them
@@ -40,15 +40,15 @@ tools belong only to the selected stack profile.
    - after every Green, delegate the Four Rules review through the Agent tool with `subagent_type: refactor`; invoke it even when Green changed no production code,
    - perform the mandatory domain-boundary trial and retain or narrowly undo it based on semantic and test evidence,
    - apply the Refactor checkpoint.
-4. When every driving test is active and green, activate the verification
+4. When every driving test is active and green, activate the validation
    tests one at a time, each predicted to pass, as described under
-   "Verification part" in the Predictive TDD skill.
+   "Validation part" in the Predictive TDD skill.
 5. Continue until every listed behavior is executable and all applicable gates
    from the active stack profile pass.
 
 A test already satisfied by an earlier generalization is legitimate evidence,
 not a gap. If you foresee it before activation, it belongs in the
-`verification` group. If it surprises you after activation, record the missed
+`validation` group. If it surprises you after activation, record the missed
 prediction. In neither case manufacture a failure or production change.
 
 ## Method boundary
@@ -69,7 +69,7 @@ prediction is wrong. Green has no default stop.
 ## Provenance
 
 Exported from the promoted `exact-ptdd-v1.2-verification-split-pi` workflow. The methodology was validated
-on GPT-5.6 SOL with pi. The driving/verification split of the test list was measured
+on GPT-5.6 SOL with pi. The driving/validation split of the test list was measured
 as non-inferior to that base on GPT-6.1 Sol with pi and on Opus 5.5 with
 Claude Code. Other harness trees ship the
 same method; they have been tested manually and in workshops, not in lab batches.
