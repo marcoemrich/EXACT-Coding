@@ -171,7 +171,7 @@ Design. The historical Opus/Hybrid branches remain available for reproduction,
 but are superseded as the maintained product line.
 
 Each PTDD branch carries exactly one agent configuration. This branch is part
-of **Predictive TDD v1.2**, distribution version **2026-12-06**.
+of **Predictive TDD v1.2**, distribution version **2026-12-23**.
 
 | Agent | Predictive TDD branch | Config | Start EXACT Coding with |
 |---|---|---|---|
@@ -211,21 +211,27 @@ behaviors inactive. It then handles exactly one behavior per cycle:
 
 The test list has two parts. **Driving tests** run through the cycle above, one
 at a time; each must fail first, because that failure is what justifies the
-next production change. **Verification tests** sit after them in a group named
-`verification`: mostly combinations of rules the driving tests already built.
+next production change. **Validation tests** sit after them in a group named
+`validation`: mostly combinations of rules the driving tests already built.
 They are expected to pass on activation, so they cannot drive anything — but
 they protect the result against a later change that breaks a combination or
 drops an entry.
 
 So the workflow keeps them apart. Before activating a driving test it asks
-whether the test will still fail, and moves it into the verification group if
+whether the test will still fail, and moves it into the validation group if
 an earlier generalization already covers it. Once every driving test is green,
-it activates the verification tests one at a time, each predicted to pass. If
+it activates the validation tests one at a time, each predicted to pass. If
 one fails, the split was wrong, and that test gets a full Red-Green-Refactor
 cycle of its own.
 
 A test that passes is never a reason to manufacture a failure — expected in the
-verification group, a recorded missed prediction in the driving part.
+validation group, a recorded missed prediction in the driving part.
+
+The term *validation test* follows the St. Pauli School of TDD (Steven Collins:
+https://nextjournal.com/lomin/st-pauli-school-of-tdd), whose cycle ends with
+"finish off with a validation test". There the validation test closes each cycle
+after a stub has been replaced; EXACT Coding collects them in one block after the
+driving tests.
 
 The Predictive TDD loop deliberately has **no APP mass objective, no refactor
 subagent, and no metric-driven end pass**. Those are product-method choices,
@@ -281,6 +287,13 @@ at a time). Ask for it by name when a piece of work is finished and you want
 more than the inline per-cycle refactor. It sits outside the loop on purpose —
 it costs noticeably more time and tokens, and Predictive TDD does not depend
 on it.
+
+### OpenCode: the `general` subagent is off
+
+`.opencode/opencode.json` denies OpenCode's built-in `general` subagent in this
+project. With it available, the agent handed it the whole Red-Green-Refactor
+loop in 3 of 5 lab runs. The loop and its checkpoints belong in your main
+conversation. No other permission is set. Remove the `permission` entry if you need that subagent for other work.
 
 ### Manual phase control: `red`, `green`, `refactor`
 
@@ -391,7 +404,7 @@ A value below 5 means every function stays easy to follow.*
 Zero linter findings in all twenty runs, and no function that is hard to read
 on either model.
 
-#### What the driving/verification split changes
+#### What the driving/validation split changes
 
 v1.2 adds the split to that base. Measured against it on Claim Office,
 five runs per cell, TypeScript:
@@ -399,8 +412,8 @@ five runs per cell, TypeScript:
 | What we measured | v1, Opus 5.5 | **v1.2**, Opus 5.5 | v1, GPT-6.1 Sol | **v1.2**, GPT-6.1 Sol |
 |---|---:|---:|---:|---:|
 | Hidden acceptance scenarios passed | 100 % | 100 % | 100 % | 100 % |
-| Verification tests per run | — | 20 | — | 33 |
-| Verification tests that turned out red | — | 0 | — | 0 |
+| Validation tests per run | — | 20 | — | 33 |
+| Validation tests that turned out red | — | 0 | — | 0 |
 | Mutation score (higher is better) | 0.94 | 0.92 | 0.90 | 0.94 |
 | Cognitive complexity, hardest function¹ | 2.4 | 2.2 | 3.0 | 2.2 |
 | Time per task | 15 min | 18 min | 36 min | 27 min |
@@ -507,7 +520,7 @@ unless you ask for it. Provider credentials, routing, model selection, and
 permission policy are intentionally not shipped.
 
 This distribution is generated from
-`exact-ptdd-v1.2-verification-split-pi` in the `agentic_coding_lab` repository. The Predictive TDD line was promoted after `RQ-test-list-dimensions-replication` at n=10 per workflow and platform cell on Claim Office. The driving/verification split was promoted after `RQ-ptdd-verification-split` showed it non-inferior to that base. Our lab experiments for this method run on **GPT-5.6 SOL
+`exact-ptdd-v1.2-verification-split-pi` in the `agentic_coding_lab` repository. The Predictive TDD line was promoted after `RQ-test-list-dimensions-replication` at n=10 per workflow and platform cell on Claim Office. The driving/validation split was promoted after `RQ-ptdd-verification-split` showed it non-inferior to that base. Our lab experiments for this method run on **GPT-5.6 SOL
 with pi** and **native Opus 5 with Claude Code**, and the numbers in this README
 come from those two. Copilot, Cursor and OpenCode ship the same method; we have
 tested them by hand and in workshops.

@@ -45,20 +45,20 @@ describe("Feature Name", () => {
 });
 ```
 
-Place the verification tests after all driving tests, inside a nested group named exactly `verification`. The workflow refers to the group by this name; do not translate or extend it:
+Place the validation tests after all driving tests, inside a nested group named exactly `validation`. The workflow refers to the group by this name; do not translate or extend it:
 
 ```typescript
 describe("Feature Name", () => {
   it.todo("should [driving behavior] -- [expected value from spec]");
   it.todo("should [next driving behavior] -- [expected value from spec]");
 
-  describe("verification", () => {
+  describe("validation", () => {
     it.todo("should [combination] -- [expected value from spec]");
   });
 });
 ```
 
-Moving a test into the verification group means moving its `it.todo` into that `describe` block before activating it.
+Moving a test into the validation group means moving its `it.todo` into that `describe` block before activating it.
 
 Use the import extension and module conventions already established by the project. Use `.spec.ts` unless the project establishes another suffix. `RangeError` is only an example; require an error type only when the specification establishes it or after explicitly stating the chosen observable contract.
 
