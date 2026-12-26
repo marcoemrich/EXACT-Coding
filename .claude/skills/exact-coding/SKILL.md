@@ -3,7 +3,7 @@ name: exact-coding
 description: Predictive Test-Driven Development with a complete up-front test list, falsifiable predictions before deterministic checks, one-test Red-Green-Refactor cycles, domain-responsibility review, and configurable human checkpoints. Invoke when the user explicitly asks for TDD or Predictive TDD. Do NOT invoke for ordinary coding tasks where TDD was not requested.
 ---
 
-# EXACT Coding — Predictive TDD v1.2
+# EXACT Coding — Predictive TDD v1.3
 
 This is the consumer form of the universal EXACT Coding Predictive-TDD line. It runs in
 one shared context: Test List once, then one-test Red-Green-Refactor cycles.
@@ -68,8 +68,8 @@ prediction is wrong. Green has no default stop.
 
 ## Provenance
 
-Exported from the promoted `exact-ptdd-v1.2-verification-split-pi` workflow. The methodology was validated
+Exported from the promoted `exact-ptdd-v1.3-verification-split-checked-prediction-pi` workflow. The methodology was validated
 on GPT-5.6 SOL with pi. The driving/validation split of the test list was measured
 as non-inferior to that base on GPT-6.1 Sol with pi and on Opus 5.5 with
-Claude Code. Other harness trees ship the
+Claude Code. Stating the prediction on the test command (v1.3) was measured in `RQ-ptdd-checked-prediction` against v1.2 on Opus 5.6 with Claude Code (five runs each, Claim Office, TypeScript): no worse in correctness, mutation score, code quality or cost. Other models were not compared. Other harness trees ship the
 same method; they have been tested manually and in workshops, not in lab batches.

@@ -29,6 +29,30 @@ Before the first cycle:
 3. Determine the project's stack and commands. If `stacks/` contains a matching profile, read it before changing code.
 4. Establish a baseline with the applicable behavior, compilation/type, lint, and smell checks. Predict each check before running it.
 
+## State the prediction on the test command
+
+Every command that runs tests carries its prediction in the variable `TDD_PREDICT`, set inline in front of the test command:
+
+```bash
+TDD_PREDICT="fail: expected 115, received 0" <test command>
+```
+
+The value starts with exactly one of three words, followed by a colon and the detail you expect:
+
+| Word    | Predicted outcome                                                    |
+|---------|----------------------------------------------------------------------|
+| `error` | the tests do not load or compile, so the assertion is not reached    |
+| `fail`  | the tests run and at least one fails; name the message or values     |
+| `pass`  | every test that runs passes                                          |
+
+**Why on the command:** a prediction is only worth something if it was made before the result was known. On the command, it stands in front of the outcome of that run, where the human can check it and it cannot be adjusted afterwards. The variable has no effect on the tests. Compare it with the result yourself, and say so when it was wrong.
+
+- Decide the prediction anew for every test run, including Green, refactoring, validation, and closing runs. Do not export the variable and do not write a fixed value into a helper script; a helper script that runs the tests receives it from the call.
+- Set it on the command that starts the tests. In `a && b`, a variable in front of `a` does not reach `b`.
+- When one call runs the tests more than once, give each run its own prediction.
+- Checks that run no tests, such as type checking and linting, need no variable; state their prediction as before.
+- In a shell that cannot set a variable in front of a command, such as PowerShell, write the same prediction in your message right before the call.
+
 ## Driving tests and validation tests
 
 The test list has two parts. **Driving tests** build the implementation: each one should fail first, and its failure is what justifies the next production change. **Validation tests** confirm what the driving tests already built: each one is expected to pass when activated, and it stays in the suite to protect that behavior against later changes.
@@ -64,13 +88,13 @@ For the chosen test, state its given/input, operation, and exact expected outcom
 
 ### 2. Reach behavioral Red
 
-Open the phase with the `## Red` marker (see "Mandatory output markers" below), then inspect the current code and predict the narrowest test's load/compile/execution outcome, failure category, and relevant message or values. Run it and compare.
+Open the phase with the `## Red` marker (see "Mandatory output markers" below), then inspect the current code and predict the narrowest test's load/compile/execution outcome, failure category, and relevant message or values. Run it with that prediction in `TDD_PREDICT` and compare.
 
 If loading or compilation prevents the assertion from running, add only enough scaffold to reach the behavioral failure. Predict and check again. Do not implement the behavior until Red fails for the intended reason.
 
-If the new driving test already passes against your prediction, record the prediction as `Incorrect`, investigate which earlier change made it pass, record that no production change was needed, and do not manufacture a failure.
+If the new driving test already passes against your prediction, state that the prediction was wrong, investigate which earlier change made it pass, record that no production change was needed, and do not manufacture a failure.
 
-Close the phase with the `Red Phase Complete:` block and both prediction lines. Then consult `.claude/skills/exact-coding-shared/human-in-the-loop.md` and apply the Red checkpoint for the active Autonomy Level.
+Close the phase by consulting `.claude/skills/exact-coding-shared/human-in-the-loop.md` and applying the Red checkpoint for the active Autonomy Level.
 
 ### 3. Reach Green minimally
 
@@ -158,7 +182,7 @@ When every driving test is active and the suite is green, activate the validatio
 
 1. Name the driving tests that should make it pass, predict that it passes, activate it, and run the suite.
 2. If it passes as predicted, record the already-green outcome as described under "Mandatory output markers" and continue with the next validation test. A test that changed no production code needs no new refactoring trial.
-3. If it fails, the split was wrong: the combination needs behavior its parts do not provide. Record the prediction as `Incorrect`, leave the test where it is, and run a full predictive cycle for it — Red evidence, minimal Green, Four Rules review — before activating the next validation test.
+3. If it fails, the split was wrong: the combination needs behavior its parts do not provide. State that the prediction was wrong, leave the test where it is, and run a full predictive cycle for it — Red evidence, minimal Green, Four Rules review — before activating the next validation test.
 
 Every validation test must be active and passing before the feature is complete.
 
@@ -172,7 +196,6 @@ for approval. Emit them verbatim.
 |-----------|---------------------------------------------------|
 | Test List | `## Test List` + `Test List Created:`             |
 | Red       | `## Red` heading                                  |
-| Red       | `Red Phase Complete:` plus both prediction lines  |
 | Green     | `## Green` heading                                |
 | Refactor  | `## Refactor` heading                             |
 
@@ -180,22 +203,12 @@ Red phase output:
 
 ```
 ## Red -- Test N: <test description>
-
-<prediction and failure verification steps>
-
-Red Phase Complete:
-**Compilation Prediction**: <what you expected> Correct
-**Runtime Prediction**: <what you expected> Correct
-
-<result summary>
 ```
 
-Emit **both** prediction lines, verbatim, each ending in `Correct` or `Incorrect`. Do not abbreviate them, do not summarize them as "both correct", and do not collapse them into one line. This is the mechanical form of Core rule 3: an unexpected result is recorded as `Incorrect` and investigated, never rewritten as predicted.
+Use the same heading when a test passes on activation, and add:
 
-Use the same Red output when a test passes on activation:
-
-- **Validation test, passes as predicted:** the runtime prediction is that it passes, marked `Correct`; add `Test already passes -- no new failure to fix. No production change needed.`
-- **Driving test, passes against the prediction:** the runtime prediction is the failure you expected, marked `Incorrect`; state which earlier change made it pass. A miss is evidence about the code; recording it is what makes the prediction count mean something.
+- **Validation test, passes as predicted:** `Test already passes -- no new failure to fix. No production change needed.`
+- **Driving test, passes against the prediction:** which earlier change made it pass. A miss is evidence about the code; it is what makes the predictions mean something.
 
 Green phase output:
 

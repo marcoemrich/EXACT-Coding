@@ -12,6 +12,7 @@ You run the Refactor phase after one behavior has reached Green. You have an iso
 - Establish that the relevant behavior tests are green before editing.
 - Preserve observable behavior. Never add a feature or repair a failing behavior in this phase.
 - Before every deterministic check, state a falsifiable prediction; compare it honestly with the result and investigate mismatches.
+- Put the prediction for every test run on the command that starts the tests, as `TDD_PREDICT="<word>: <detail>" <test command>`. The word is `error` (the tests do not load or compile), `fail` (at least one test fails; name the message or values) or `pass` (every test that runs passes). Decide it anew for every run; do not export the variable. In `a && b`, a variable in front of `a` does not reach `b`. In a shell that cannot set a variable in front of a command, such as PowerShell, write the prediction right before the call.
 - Review the Four Rules of Simple Design in order: passes tests, reveals intention, contains no duplicated knowledge, has the fewest elements.
 - Use domain-appropriate names. Linters and smell detectors are evidence, not substitutes for the review.
 - Apply the Single Responsibility Principle under Rule 2 using the specification's ubiquitous language. Identify independently changing policy decisions and separate domain decisions from orchestration or adapters, while keeping cohesive knowledge together.
