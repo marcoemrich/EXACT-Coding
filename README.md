@@ -164,14 +164,14 @@ If all checks pass, you're ready for the workshop!
 
 ## Agent Configuration
 
-This repository distributes **EXACT Coding Predictive TDD v1.2** as the universal
+This repository distributes **EXACT Coding Predictive TDD v1.3** as the universal
 maintained workflow: one shared context, falsifiable predictions before
 deterministic checks, and inline refactoring under the Four Rules of Simple
 Design. The historical Opus/Hybrid branches remain available for reproduction,
 but are superseded as the maintained product line.
 
 Each PTDD branch carries exactly one agent configuration. This branch is part
-of **Predictive TDD v1.2**, distribution version **2026-12-23**.
+of **Predictive TDD v1.3**, distribution version **2026-12-25**.
 
 | Agent | Predictive TDD branch | Config | Start EXACT Coding with |
 |---|---|---|---|
@@ -197,7 +197,7 @@ git checkout harness/pi           # pi
 Keeping line and harness combinations on separate branches prevents agents that
 scan several vendors' directories from loading duplicate workflows.
 
-### Predictive TDD v1.2 workflow
+### Predictive TDD v1.3 workflow
 
 The workflow first creates a complete ordered test list with all future
 behaviors inactive. It then handles exactly one behavior per cycle:
@@ -426,8 +426,13 @@ misjudged which tests would pass. On Opus 5.5 it costs about 15 % more time and
 tokens; on Sol it was faster. What it buys is a cleaner method — every Red in
 the driving part means something — not better numbers.
 
-The refactor-profile comparison further up was measured on v1 as well; the
-isolated profile with the split is not measured separately.
+The refactor-profile comparison further up was measured on v1. With the split
+(five models, TypeScript) isolation took about twice as long and cost 1.8 to 3.3
+times as much at list price, with correctness unchanged.
+
+#### What stating the prediction on the test command changes
+
+Stating the prediction on the test command (v1.3) was measured in `RQ-ptdd-checked-prediction` against v1.2 on Opus 5.6 with Claude Code (five runs each, Claim Office, TypeScript): no worse in correctness, mutation score, code quality or cost. Other models were not compared.
 
 #### Structure beats "just use TDD"
 
@@ -520,7 +525,7 @@ unless you ask for it. Provider credentials, routing, model selection, and
 permission policy are intentionally not shipped.
 
 This distribution is generated from
-`exact-ptdd-v1.2-verification-split-pi` in the `agentic_coding_lab` repository. The Predictive TDD line was promoted after `RQ-test-list-dimensions-replication` at n=10 per workflow and platform cell on Claim Office. The driving/validation split was promoted after `RQ-ptdd-verification-split` showed it non-inferior to that base. Our lab experiments for this method run on **GPT-5.6 SOL
+`exact-ptdd-v1.3-verification-split-checked-prediction-pi` in the `agentic_coding_lab` repository. The Predictive TDD line was promoted after `RQ-test-list-dimensions-replication` at n=10 per workflow and platform cell on Claim Office. The driving/validation split was promoted after `RQ-ptdd-verification-split` showed it non-inferior to that base. Our lab experiments for this method run on **GPT-5.6 SOL
 with pi** and **native Opus 5 with Claude Code**, and the numbers in this README
 come from those two. Copilot, Cursor and OpenCode ship the same method; we have
 tested them by hand and in workshops.
